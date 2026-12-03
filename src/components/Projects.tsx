@@ -1,5 +1,5 @@
 import { projects, type Project } from "@/content/portfolio";
-import MediaFrame from "./MediaFrame";
+import MediaFrame, { gridCols } from "./MediaFrame";
 import { BinderClip, SectionTitle, SubHead } from "./Ornaments";
 
 // Each sheet lies a little differently on the mat.
@@ -38,13 +38,21 @@ function ProjectSheet({ project, index }: { project: Project; index: number }) {
         </div>
       ) : null}
 
-      {rest.length > 0 ? (
-        <div className="mt-5 grid gap-5 sm:grid-cols-2">
-          {rest.map((slot, i) => (
-            <MediaFrame key={slot.src} slot={slot} sizes="(min-width: 640px) 45vw, 92vw" index={index + i + 1} />
-          ))}
-        </div>
-      ) : null}
+      {/* Wide pieces pair up; phone screens get a row of their own. */}
+      {[rest.filter((s) => s.aspect !== "portrait"), rest.filter((s) => s.aspect === "portrait")].map((group, g) =>
+        group.length > 0 ? (
+          <div key={g} className={`mt-5 grid items-start gap-5 ${gridCols(group.length)}`}>
+            {group.map((slot, i) => (
+              <MediaFrame
+                key={slot.src}
+                slot={slot}
+                sizes={g === 0 ? "(min-width: 640px) 45vw, 92vw" : "(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 92vw"}
+                index={index + i + 1}
+              />
+            ))}
+          </div>
+        ) : null,
+      )}
 
       <div className={`mt-10 grid gap-10 ${project.tasks.length > 0 ? "md:grid-cols-[1.4fr_1fr]" : ""}`}>
         <div>

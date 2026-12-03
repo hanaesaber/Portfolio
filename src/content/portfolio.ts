@@ -12,6 +12,8 @@ export type MediaSlot = {
   alt?: string;
   kind?: "image" | "video";
   aspect?: "landscape" | "square" | "portrait";
+  /** "contain" montre l'image entière (captures d'écran, bannières) au lieu de la recadrer */
+  fit?: "cover" | "contain";
 };
 
 export type Project = {
@@ -123,16 +125,22 @@ export const projects: Project[] = [
   {
     id: "urgence-moto",
     title: "Urgence Moto",
-    kind: "Plateforme IA et IoT",
-    tools: [],
+    kind: "Smart Emergency Response, IA et IoT",
+    tools: ["Python", "YOLOv8", "OpenCV", "Flask", "Firebase", "Android Studio"],
     about: [
-      "Urgence Moto est une plateforme qui s'appuie sur l'IA et l'IoT pour organiser l'intervention médicale d'urgence.",
+      "Urgence Moto (Smart Emergency Response) est un système intelligent de détection d'accidents et d'assistance médicale.",
+      "Une IA (YOLOv8) analyse les vidéos des caméras de circulation et repère les accidents. L'alerte part aussitôt par Firebase vers l'application des secouristes à moto, avec l'adresse de l'incident.",
+      "Dans l'application Android, le secouriste voit l'incident sur la carte, l'ambulance assignée, les hôpitaux disponibles et le suivi médical de la victime : fréquence cardiaque, SpO2, ECG et tension.",
     ],
     tasks: [],
     media: [
-      { src: "/projects/urgence-moto-1.jpg", label: "Urgence Moto, visuel principal" },
-      { src: "/projects/urgence-moto-2.jpg", label: "Urgence Moto, interface" },
-      { src: "/projects/urgence-moto-3.jpg", label: "Urgence Moto, schéma du système" },
+      { src: "/projects/urgence-moto-1.jpg", label: "Détection d'accidents par l'IA sur une vidéo de circulation" },
+      { src: "/projects/urgence-moto-2.jpg", label: "Maquette de l'application mobile", aspect: "square" },
+      { src: "/projects/urgence-moto-3.jpg", label: "Moniteur ECG du patient", aspect: "square", fit: "contain" },
+      { src: "/projects/urgence-moto-4.jpg", label: "Application : tableau de bord", aspect: "portrait", fit: "contain" },
+      { src: "/projects/urgence-moto-5.jpg", label: "Application : détails de l'incident", aspect: "portrait", fit: "contain" },
+      { src: "/projects/urgence-moto-6.jpg", label: "Application : suivi médical", aspect: "portrait", fit: "contain" },
+      { src: "/projects/urgence-moto-7.jpg", label: "Notification d'alerte sur le téléphone", aspect: "portrait", fit: "contain" },
     ],
   },
   {
@@ -150,23 +158,42 @@ export const projects: Project[] = [
   },
 ];
 
+// Une catégorie dont la première image n'a pas d'`aspect` l'affiche en grand,
+// les suivantes dessous.
 export const galleries: Gallery[] = [
   {
     id: "3d-animation",
     title: "3D et animation",
-    description: "Renders et animations.",
+    description: "Renders 3D : objets, intérieurs et scènes marocaines.",
     slots: [
-      { src: "/galerie/3d-render-1.jpg", label: "Render 3D" },
-      { src: "/galerie/3d-render-2.jpg", label: "Render 3D", aspect: "square" },
-      { src: "/galerie/3d-render-3.jpg", label: "Render 3D", aspect: "square" },
-      { src: "/galerie/3d-animation-1.mp4", label: "Animation 3D", kind: "video", aspect: "square" },
+      { src: "/galerie/3d-machine-cafe.jpg", label: "Render 3D d'une machine à café" },
+      { src: "/galerie/3d-chaises.jpg", label: "Render 3D de chaises et d'une table en métal sur sol en marbre" },
+      { src: "/galerie/3d-bureau.jpg", label: "Render 3D d'un bureau devant une fenêtre" },
+      { src: "/galerie/3d-lampe.jpg", label: "Render 3D d'une lampe" },
+      {
+        src: "/galerie/3d-table-ramadan.jpg",
+        label: "Table du Ramadan modélisée dans Blender : sfenj, harira et chebakia sur une table en zellige",
+      },
+    ],
+  },
+  {
+    id: "interieur",
+    title: "design d'intérieur et d'extérieur",
+    description: "La Storia, restaurant : façade, salle et terrasse.",
+    slots: [
+      { src: "/galerie/la-storia-facade.jpg", label: "La Storia, façade et terrasse" },
+      { src: "/galerie/la-storia-salle.jpg", label: "La Storia, salle du restaurant" },
+      { src: "/galerie/la-storia-entree.jpg", label: "La Storia, entrée" },
+      { src: "/galerie/la-storia-terrasse.jpg", label: "La Storia, vue de la terrasse" },
     ],
   },
   {
     id: "design-produit",
     title: "design de produit",
-    description: "Les lunettes LUNAR et les vêtements Golden Mane.",
+    description: "Packaging TAQA, produits Nova Pure, lunettes LUNAR et vêtements Golden Mane.",
     slots: [
+      { src: "/galerie/produit-taqa.jpg", label: "Canette TAQA, mise en scène 3D" },
+      { src: "/galerie/produit-nova-pure.jpg", label: "Produits Nova Pure", aspect: "square" },
       { src: "/galerie/produit-lunar.jpg", label: "Lunettes LUNAR", aspect: "square" },
       { src: "/galerie/produit-golden-mane.jpg", label: "Vêtements Golden Mane", aspect: "square" },
     ],
@@ -174,31 +201,45 @@ export const galleries: Gallery[] = [
   {
     id: "logos",
     title: "logos et identités",
-    description: "Création de marque, logos et chartes graphiques.",
+    description: "Logos, cartes de visite et bannières.",
     slots: [
-      { src: "/galerie/logos.jpg", label: "Logos" },
-      { src: "/galerie/charte-graphique.jpg", label: "Charte graphique", aspect: "square" },
-      { src: "/galerie/creation-marque.jpg", label: "Création de marque", aspect: "square" },
+      { src: "/galerie/logo-nova-pure.jpg", label: "Logo Nova Pure Cosmetic", aspect: "square" },
+      { src: "/galerie/carte-rabat-servizio.jpg", label: "Carte de visite Rabat Servizio", aspect: "square" },
+      { src: "/galerie/banniere-corner-plaza.jpg", label: "Bannière Corner Plaza", aspect: "square", fit: "contain" },
     ],
   },
   {
     id: "identites",
     title: "identités de marque",
-    description: "Golden Mane, marque streetwear, et Lamma Café.",
+    description: "Corner Plaza, Nova Pure et Golden Mane.",
     slots: [
+      { src: "/galerie/identite-corner-plaza.jpg", label: "Corner Plaza, affiche du restaurant", aspect: "portrait" },
+      { src: "/galerie/identite-nova-pure.jpg", label: "Nova Pure, publication pour les réseaux sociaux", aspect: "portrait" },
       { src: "/galerie/identite-golden-mane.jpg", label: "Golden Mane", aspect: "portrait" },
-      { src: "/galerie/identite-lamma-cafe.jpg", label: "Lamma Café", aspect: "portrait" },
     ],
   },
   {
     id: "mockups",
     title: "mockups",
-    description: "Packaging, vêtement, affiche et écran.",
+    description: "Affiche, magazine, brochures et carte de visite.",
     slots: [
-      { src: "/galerie/mockup-packaging.jpg", label: "Packaging", aspect: "square" },
-      { src: "/galerie/mockup-vetement.jpg", label: "Vêtement", aspect: "square" },
-      { src: "/galerie/mockup-affiche.jpg", label: "Affiche", aspect: "square" },
-      { src: "/galerie/mockup-ecran.jpg", label: "Écran", aspect: "square" },
+      { src: "/galerie/mockup-affiche.jpg", label: "Affiche Corner Plaza sur un mur" },
+      { src: "/galerie/mockup-magazine.jpg", label: "Magazine, article sur Boujloud", aspect: "square" },
+      { src: "/galerie/mockup-brochure.jpg", label: "Brochure sur Marrakech", aspect: "square" },
+      { src: "/galerie/mockup-depliant.jpg", label: "Dépliant Discover Morocco", aspect: "square", fit: "contain" },
+      { src: "/galerie/mockup-carte-visite.jpg", label: "Carte de visite tenue en main", aspect: "square" },
+    ],
+  },
+  {
+    id: "dessin",
+    title: "dessin",
+    description: "Croquis et illustrations numériques.",
+    slots: [
+      { src: "/galerie/dessin-portrait-bleu.jpg", label: "Portrait numérique en bleu", aspect: "portrait" },
+      { src: "/galerie/dessin-mains.jpg", label: "Croquis d'un visage et de mains", aspect: "portrait" },
+      { src: "/galerie/dessin-tablette.jpg", label: "Illustration en cours sur tablette", aspect: "portrait" },
+      { src: "/galerie/dessin-main.jpg", label: "Étude de main sur tablette", aspect: "portrait" },
+      { src: "/galerie/dessin-personnage.jpg", label: "Croquis d'un personnage", aspect: "portrait" },
     ],
   },
   {
@@ -206,9 +247,10 @@ export const galleries: Gallery[] = [
     title: "peinture et art",
     description: "Mes tableaux.",
     slots: [
-      { src: "/galerie/tableau-1.jpg", label: "Tableau", aspect: "portrait" },
-      { src: "/galerie/tableau-2.jpg", label: "Tableau", aspect: "portrait" },
-      { src: "/galerie/tableau-3.jpg", label: "Tableau", aspect: "portrait" },
+      { src: "/galerie/tableau-bord-de-mer.jpg", label: "Tableau : maisons blanches au bord de la mer" },
+      { src: "/galerie/tableau-geometrique.jpg", label: "Tableau : perspective géométrique en bleus", aspect: "portrait" },
+      { src: "/galerie/tableau-pop-art.jpg", label: "Portrait pop art", aspect: "portrait" },
+      { src: "/galerie/tableau-pochoir.jpg", label: "Portrait au pochoir signé Hanae Saber", aspect: "portrait" },
     ],
   },
 ];

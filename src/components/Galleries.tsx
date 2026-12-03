@@ -1,22 +1,15 @@
 import { galleries, projects, type Gallery } from "@/content/portfolio";
-import MediaFrame from "./MediaFrame";
+import MediaFrame, { gridCols } from "./MediaFrame";
 import { SectionTitle, Sparkle } from "./Ornaments";
 
 const SHEET_TILTS = ["rotate-[0.5deg]", "-rotate-[0.4deg]", "rotate-[0.3deg]", "-rotate-[0.6deg]"];
 
-// Column count follows the number of pieces so each category fills its rows.
-function gridCols(count: number) {
-  if (count >= 4) return "sm:grid-cols-2 lg:grid-cols-4";
-  if (count === 3) return "sm:grid-cols-3";
-  if (count === 2) return "sm:grid-cols-2";
-  return "";
-}
-
 function GallerySheet({ gallery, index }: { gallery: Gallery; index: number }) {
   const headingId = `galerie-${gallery.id}`;
-  const count = gallery.slots.length;
-  // A 4-piece set that mixes formats keeps its first (landscape) piece wide on large screens.
-  const leadWide = count === 4 && gallery.slots[0].aspect === undefined;
+  // A first piece without its own aspect is shown wide, the rest in a row beneath it.
+  const leadWide = gallery.slots.length >= 3 && gallery.slots[0].aspect === undefined;
+  const [lead, ...others] = gallery.slots;
+  const grid = leadWide ? others : gallery.slots;
   // Numbering continues after the projects, matching the sommaire.
   const number = String(projects.length + index + 1).padStart(2, "0");
 
@@ -44,16 +37,19 @@ function GallerySheet({ gallery, index }: { gallery: Gallery; index: number }) {
         </p>
       </div>
 
-      <div className={`mt-8 grid items-start gap-4 ${leadWide ? "sm:grid-cols-2 lg:grid-cols-3" : gridCols(count)}`}>
-        {gallery.slots.map((slot, i) => (
-          <div key={slot.src} className={leadWide && i === 0 ? "sm:col-span-2 lg:col-span-3" : undefined}>
-            <MediaFrame
-              slot={slot}
-              aspect={leadWide && i === 0 ? "wide" : undefined}
-              sizes={leadWide && i === 0 ? "(min-width: 1100px) 1000px, 92vw" : "(min-width: 640px) 33vw, 92vw"}
-              index={index + i}
-            />
-          </div>
+      {leadWide ? (
+        <div className="mt-8">
+          <MediaFrame slot={lead} aspect="wide" sizes="(min-width: 1100px) 1000px, 92vw" index={index} />
+        </div>
+      ) : null}
+      <div className={`grid items-start gap-4 ${leadWide ? "mt-4" : "mt-8"} ${gridCols(grid.length)}`}>
+        {grid.map((slot, i) => (
+          <MediaFrame
+            key={slot.src}
+            slot={slot}
+            sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 92vw"
+            index={index + i + 1}
+          />
         ))}
       </div>
     </section>

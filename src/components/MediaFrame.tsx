@@ -17,6 +17,16 @@ const PLACEHOLDER_THEMES = [
   { bg: "bg-pink", text: "text-paper", sparkle: "var(--color-sun)" },
 ];
 
+/** Column classes so a row of `count` pieces fills its width without orphans. */
+export function gridCols(count: number) {
+  if (count >= 6) return "sm:grid-cols-2 lg:grid-cols-3";
+  if (count === 5) return "sm:grid-cols-3 lg:grid-cols-5";
+  if (count === 4) return "sm:grid-cols-2 lg:grid-cols-4";
+  if (count === 3) return "sm:grid-cols-3";
+  if (count === 2) return "sm:grid-cols-2";
+  return "";
+}
+
 type Props = {
   slot: MediaSlot;
   /** Overrides the slot's own aspect */
@@ -52,8 +62,15 @@ export default function MediaFrame({ slot, aspect, sizes, index = 0, priority, c
       );
     }
     return (
-      <figure className={`${frame} bg-paper-line`}>
-        <Image src={slot.src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+      <figure className={`${frame} ${slot.fit === "contain" ? "bg-white" : "bg-paper-line"}`}>
+        <Image
+          src={slot.src}
+          alt={alt}
+          fill
+          sizes={sizes}
+          priority={priority}
+          className={slot.fit === "contain" ? "object-contain" : "object-cover"}
+        />
       </figure>
     );
   }
