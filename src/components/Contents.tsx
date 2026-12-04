@@ -29,12 +29,12 @@ export default function Contents() {
                   {e.thumb ? (
                     <MediaFrame slot={e.thumb} aspect="landscape" sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 90vw" index={i} compact />
                   ) : (
-                    <div className="grid aspect-[4/3] place-items-center rounded-md bg-turq">
-                      <span className="pixel-title text-3xl text-ink">CV</span>
+                    <div className="grid aspect-[4/3] place-items-center rounded-md bg-highlight">
+                      <span className="pixel-title text-3xl text-paper">CV</span>
                     </div>
                   )}
-                  <p className="pixel-title mt-4 text-2xl text-orange">{String(i + 1).padStart(2, "0")}</p>
-                  <p className="mt-1 text-xl font-extrabold leading-tight first-letter:uppercase group-hover:text-teal">{e.title}</p>
+                  <p className="pixel-title mt-4 text-2xl text-pop">{String(i + 1).padStart(2, "0")}</p>
+                  <p className="mt-1 text-xl font-extrabold leading-tight first-letter:uppercase group-hover:text-accent">{e.title}</p>
                   <p className="mt-1 text-[0.9rem] text-muted">{e.subtitle}</p>
                 </div>
               </a>

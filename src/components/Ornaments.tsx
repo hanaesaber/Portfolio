@@ -5,7 +5,7 @@ type OrnamentProps = { className?: string; color?: string };
 /** Four-point sparkle. Decorative unless children are passed. */
 export function Sparkle({
   className,
-  color = "var(--color-orange)",
+  color = "var(--color-pop)",
   children,
 }: OrnamentProps & { children?: React.ReactNode }) {
   // Keep the caller's positioning (absolute/fixed) instead of fighting it with `relative`.
@@ -23,8 +23,8 @@ export function Sparkle({
   );
 }
 
-/** Pink binder clip seen from the front, wire handles folded up. */
-export function BinderClip({ className, color = "var(--color-orange)" }: OrnamentProps) {
+/** Binder clip seen from the front, wire handles folded up. */
+export function BinderClip({ className, color = "var(--color-pop)" }: OrnamentProps) {
   return (
     <svg viewBox="0 0 64 56" className={className} aria-hidden="true" focusable="false">
       <path d="M20 26 L22 4 Q22 2 24 2 L40 2 Q42 2 42 4 L44 26" fill="none" stroke="#9aa4b8" strokeWidth="3" />
@@ -35,13 +35,13 @@ export function BinderClip({ className, color = "var(--color-orange)" }: Ornamen
   );
 }
 
-/** Yellow pointer cursor with a dark outline. */
+/** Pointer cursor with a dark outline. */
 export function Cursor({ className }: OrnamentProps) {
   return (
     <svg viewBox="0 0 40 48" className={className} aria-hidden="true" focusable="false">
       <path
         d="M4 3 L35 26 L21 28 L29 43 L22 46 L14 31 L4 40 Z"
-        fill="var(--color-turq)"
+        fill="var(--color-highlight)"
         stroke="var(--color-ink)"
         strokeWidth="2.5"
         strokeLinejoin="round"
@@ -50,12 +50,12 @@ export function Cursor({ className }: OrnamentProps) {
   );
 }
 
-/** Small blue down-caret that follows sub-headings on the reference sheets. */
+/** Small down-caret that follows sub-headings on the reference sheets. */
 export function Caret() {
   return (
     <span
       aria-hidden="true"
-      className="inline-block size-0 border-x-[6px] border-t-[8px] border-x-transparent border-t-teal"
+      className="inline-block size-0 border-x-[6px] border-t-[8px] border-x-transparent border-t-accent"
     />
   );
 }
@@ -84,12 +84,12 @@ export function SectionTitle({
   chevrons?: boolean;
   className?: string;
 }) {
-  const color = tone === "light" ? "text-paper" : "text-teal";
+  const color = tone === "light" ? "text-paper" : "text-accent";
   return (
     <h2 id={id} className={`pixel-title flex items-center gap-4 text-[clamp(2rem,5vw,3.4rem)] ${color} ${className}`}>
-      <span className="[text-shadow:3px_3px_0_var(--color-teal)]">{children}</span>
+      <span className="[text-shadow:3px_3px_0_var(--color-mat-deep)]">{children}</span>
       {chevrons ? (
-        <span aria-hidden="true" className="text-[0.6em] tracking-[-0.15em] text-orange">
+        <span aria-hidden="true" className="text-[0.6em] tracking-[-0.15em] text-paper/80">
           &gt;&gt;&gt;&gt;
         </span>
       ) : null}

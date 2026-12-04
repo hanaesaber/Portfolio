@@ -1,23 +1,25 @@
 @import "tailwindcss";
 
 @theme {
-  /* Palette: Black Pearl #04141E, Turquoise Sea #64DBE8, Flush Orange #FF6D04 */
-  /* Desk: a Black Pearl cutting mat with a turquoise grid */
-  --color-mat: #04141e;
-  --color-mat-deep: #01090e;
-  --color-mat-line: #123a46;
-  /* Paper and ink */
-  --color-paper: #fbfaf6;
-  --color-paper-line: #dcebee;
-  --color-ink: #04141e;
-  --color-muted: #4b5d66;
-  /* Turquoise Sea, darkened so small text on paper stays readable (4.5:1) */
-  --color-teal: #0b7f8c;
-  /* Stationery accents */
-  --color-orange: #ff6d04;
-  --color-orange-deep: #c44f00;
-  --color-turq: #64dbe8;
-  --color-turq-deep: #2fb3c2;
+  /* Palette: Aegean Sky #1A6FBF, Sandy Linen #F5F0E8, Scarlet Bikini #D91A2A.
+     Tokens are named by role, so a new palette only changes the values here. */
+  /* Desk: an Aegean Sky cutting mat with a light grid */
+  --color-mat: #1a6fbf;
+  --color-mat-deep: #12528f;
+  --color-mat-line: #4b8fd2;
+  /* Paper (Sandy Linen) and ink */
+  --color-paper: #f5f0e8;
+  --color-paper-line: #e5dccd;
+  --color-ink: #13233a;
+  --color-muted: #5a5f69;
+  /* accent: small text, pills, carets and heading shadows on paper (4.5:1 on linen) */
+  --color-accent: #1a6fbf;
+  /* pop: numbers, the year, the name, clips, sparkles */
+  --color-pop: #d91a2a;
+  --color-pop-deep: #a8121f;
+  /* highlight: filled pieces (badge, cursor, email button, focus ring) */
+  --color-highlight: #d91a2a;
+  --color-highlight-deep: #a8121f;
 }
 
 @theme inline {
@@ -46,8 +48,8 @@ body {
   background-image:
     linear-gradient(var(--color-mat-line) 1.5px, transparent 1.5px),
     linear-gradient(90deg, var(--color-mat-line) 1.5px, transparent 1.5px),
-    linear-gradient(rgb(100 219 232 / 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(100 219 232 / 0.06) 1px, transparent 1px);
+    linear-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.09) 1px, transparent 1px);
   background-size:
     120px 120px,
     120px 120px,
@@ -56,12 +58,12 @@ body {
 }
 
 ::selection {
-  background: var(--color-turq);
-  color: var(--color-ink);
+  background: var(--color-highlight);
+  color: var(--color-paper);
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-turq);
+  outline: 3px solid var(--color-highlight);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -78,7 +80,7 @@ body {
     background-size: 22px 22px;
     box-shadow:
       0 2px 0 rgb(0 0 0 / 0.06),
-      0 18px 40px -12px rgb(0 0 0 / 0.7);
+      0 18px 40px -12px rgb(6 30 64 / 0.6);
   }
 
   /* Torn-out spiral notebook edge: a row of punched holes along the top */
@@ -130,7 +132,7 @@ body {
   }
 
   .link-underline:hover {
-    text-decoration-color: var(--color-orange);
+    text-decoration-color: var(--color-pop);
     text-decoration-thickness: 3px;
   }
 }

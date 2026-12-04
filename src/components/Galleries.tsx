@@ -21,18 +21,18 @@ function GallerySheet({ gallery, index }: { gallery: Gallery; index: number }) {
     >
       <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
         <div className="flex items-end gap-4">
-          <p aria-hidden="true" className="pixel-title text-[clamp(2rem,4.4vw,3rem)] text-orange">
+          <p aria-hidden="true" className="pixel-title text-[clamp(2rem,4.4vw,3rem)] text-pop">
             {number}
           </p>
           <h3
             id={headingId}
-            className="pixel-title text-[clamp(1.6rem,3.8vw,2.6rem)] uppercase text-ink [text-shadow:3px_3px_0_var(--color-turq)]"
+            className="pixel-title text-[clamp(1.6rem,3.8vw,2.6rem)] uppercase text-ink [text-shadow:3px_3px_0_var(--color-accent)]"
           >
             {gallery.title}
           </h3>
         </div>
         <p className="flex items-center gap-2 text-[0.95rem] text-muted">
-          <Sparkle className="size-3.5 shrink-0" color="var(--color-turq-deep)" />
+          <Sparkle className="size-3.5 shrink-0" color="var(--color-pop)" />
           {gallery.description}
         </p>
       </div>

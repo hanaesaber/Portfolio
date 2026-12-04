@@ -48,10 +48,10 @@ export const profile = {
   lastName: "Saber",
   year: 2026,
   roles: ["artiste", "ingénieure IoT", "designer multimédia", "3D et animation"],
-  /** Illustration de la couverture : public/couverture.jpg (nouveau nom à chaque changement, à cause du cache) */
-  heroImage: "/couverture.jpg",
+  /** Illustration de la couverture : public/couverture-cheveux-rouges.jpg (nouveau nom à chaque changement, à cause du cache) */
+  heroImage: "/couverture-cheveux-rouges.jpg",
   heroImageAlt:
-    "Illustration : un visage rose encadré par des mains, un œil grand ouvert entre les doigts, sur un fond vert d'eau traversé de méduses.",
+    "Illustration en noir et blanc : une fillette aux grands yeux lève la tête, ses longs cheveux rouges s'envolent vers une foule de petits personnages griffonnés.",
   greeting: "Bonjour !",
   /**
    * Photo du badge : public/portrait-a-propos.jpg. Sans fichier, les initiales s'affichent.

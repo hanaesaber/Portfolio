@@ -18,13 +18,13 @@ function ProjectSheet({ project, index }: { project: Project; index: number }) {
       className={`paper paper-holes scroll-mt-6 px-5 pb-12 pt-16 md:px-12 md:pt-20 ${SHEET_TILTS[index % SHEET_TILTS.length]}`}
     >
       <header className="flex flex-wrap items-end gap-x-5 gap-y-3">
-        <p aria-hidden="true" className="pixel-title text-[clamp(2.6rem,6vw,4.2rem)] text-orange">
+        <p aria-hidden="true" className="pixel-title text-[clamp(2.6rem,6vw,4.2rem)] text-pop">
           {String(index + 1).padStart(2, "0")}
         </p>
         <div>
           <h3
             id={headingId}
-            className="pixel-title text-[clamp(2rem,5vw,3.4rem)] uppercase text-ink [text-shadow:3px_3px_0_var(--color-turq)]"
+            className="pixel-title text-[clamp(2rem,5vw,3.4rem)] uppercase text-ink [text-shadow:3px_3px_0_var(--color-accent)]"
           >
             {project.title}
           </h3>
@@ -68,7 +68,7 @@ function ProjectSheet({ project, index }: { project: Project; index: number }) {
             ))}
           </div>
           {project.tools.length > 0 ? (
-            <ul aria-label="Outils" className="mt-5 flex flex-wrap gap-2 text-teal">
+            <ul aria-label="Outils" className="mt-5 flex flex-wrap gap-2 text-accent">
               {project.tools.map((t) => (
                 <li key={t} className="pill">
                   {t}
@@ -80,7 +80,7 @@ function ProjectSheet({ project, index }: { project: Project; index: number }) {
         {project.tasks.length > 0 ? (
           <div>
             <SubHead>Mes missions</SubHead>
-            <ol className="mt-4 list-decimal space-y-2 pl-5 marker:font-bold marker:text-orange">
+            <ol className="mt-4 list-decimal space-y-2 pl-5 marker:font-bold marker:text-pop">
               {project.tasks.map((t, i) => (
                 <li key={i}>{t}</li>
               ))}

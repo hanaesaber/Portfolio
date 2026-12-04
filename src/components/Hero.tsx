@@ -29,7 +29,7 @@ function SelectionHandles() {
   return (
     <>
       {pos.map((p) => (
-        <span key={p} aria-hidden="true" className={`absolute size-[11px] border-[1.5px] border-teal bg-paper ${p}`} />
+        <span key={p} aria-hidden="true" className={`absolute size-[11px] border-[1.5px] border-accent bg-paper ${p}`} />
       ))}
     </>
   );
@@ -68,7 +68,7 @@ export default function Hero({ heroSrc }: { heroSrc?: string }) {
         className="relative z-10 mx-auto flex max-w-[1180px] flex-wrap justify-end gap-2 text-paper"
       >
         {navLinks.map((l) => (
-          <a key={l.href} href={l.href} className="pill bg-mat-deep/40 transition-colors hover:bg-paper hover:text-teal">
+          <a key={l.href} href={l.href} className="pill bg-mat-deep/40 transition-colors hover:bg-paper hover:text-accent">
             {l.label}
           </a>
         ))}
@@ -80,9 +80,9 @@ export default function Hero({ heroSrc }: { heroSrc?: string }) {
       >
         <div className="grid items-center gap-12 md:grid-cols-[1.15fr_0.85fr] md:gap-10">
           <div className="relative">
-            <div className="relative inline-block border-[1.5px] border-teal px-4 pb-3 pt-4 md:px-6">
+            <div className="relative inline-block border-[1.5px] border-accent px-4 pb-3 pt-4 md:px-6">
               <SelectionHandles />
-              <h1 className="pixel-title text-[clamp(3.6rem,11vw,8.5rem)] uppercase text-ink [text-shadow:5px_5px_0_var(--color-turq)]">
+              <h1 className="pixel-title text-[clamp(3.6rem,11vw,8.5rem)] uppercase text-ink [text-shadow:5px_5px_0_var(--color-accent)]">
                 <span className="sr-only">Portfolio {profile.year} de {fullName}</span>
                 {TITLE_LINES.map((line, li) => (
                   <span key={line} className="block whitespace-nowrap" aria-hidden="true">
@@ -100,18 +100,18 @@ export default function Hero({ heroSrc }: { heroSrc?: string }) {
               </h1>
               <p
                 aria-hidden="true"
-                className="js-year pixel-title absolute -bottom-7 -left-5 -rotate-12 text-[clamp(1.6rem,3.6vw,2.6rem)] text-orange [text-shadow:2px_2px_0_var(--color-paper)]"
+                className="js-year pixel-title absolute -bottom-7 -left-5 -rotate-12 text-[clamp(1.6rem,3.6vw,2.6rem)] text-pop [text-shadow:2px_2px_0_var(--color-paper)]"
               >
                 {profile.year}
               </p>
-              <Sparkle className="absolute -right-6 -top-6 size-7" color="var(--color-orange)" />
+              <Sparkle className="absolute -right-6 -top-6 size-7" color="var(--color-pop)" />
             </div>
 
-            <p className="js-meta pixel-title mt-12 text-[clamp(1.5rem,3vw,2.2rem)] text-orange">{fullName}</p>
-            <ul aria-label="Métiers" className="js-meta mt-4 grid max-w-md grid-cols-2 gap-x-6 gap-y-1.5 text-[0.95rem] font-bold text-teal">
+            <p className="js-meta pixel-title mt-12 text-[clamp(1.5rem,3vw,2.2rem)] text-pop">{fullName}</p>
+            <ul aria-label="Métiers" className="js-meta mt-4 grid max-w-md grid-cols-2 gap-x-6 gap-y-1.5 text-[0.95rem] font-bold text-accent">
               {profile.roles.map((r) => (
                 <li key={r} className="flex items-center gap-2">
-                  <span aria-hidden="true" className="size-2 shrink-0 bg-teal" />
+                  <span aria-hidden="true" className="size-2 shrink-0 bg-accent" />
                   {r}
                 </li>
               ))}
@@ -124,7 +124,7 @@ export default function Hero({ heroSrc }: { heroSrc?: string }) {
               {heroSrc ? (
                 <Image src={heroSrc} alt={profile.heroImageAlt} fill priority sizes="(min-width: 768px) 22rem, 92vw" className="object-cover" />
               ) : (
-                <div className="grid h-full w-full place-items-center bg-teal p-6 text-center text-paper">
+                <div className="grid h-full w-full place-items-center bg-accent p-6 text-center text-paper">
                   <p className="max-w-[26ch] text-[0.95rem] font-bold">
                     Ajoute ton illustration : <code>public{profile.heroImage}</code>
                   </p>
@@ -140,7 +140,7 @@ export default function Hero({ heroSrc }: { heroSrc?: string }) {
         <p className="pixel-title mr-2 text-lg">{profile.roles[2]} &amp; 3D</p>
         <span className="pill">{profile.city}</span>
         <span className="pill">{profile.education[0].school}</span>
-        <a href={`mailto:${profile.email}`} className="pill transition-colors hover:bg-paper hover:text-teal">
+        <a href={`mailto:${profile.email}`} className="pill transition-colors hover:bg-paper hover:text-accent">
           {profile.email}
         </a>
       </div>
