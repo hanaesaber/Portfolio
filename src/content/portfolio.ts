@@ -53,8 +53,12 @@ export const profile = {
   heroImageAlt:
     "Autoportrait illustré : Hanae Saber aux longs cheveux bouclés, une fleur jaune dans les cheveux et un pull rouge, au-dessus du mot « Artiste ».",
   greeting: "Bonjour !",
-  /** Photo : public/avatar.jpg. Sans fichier, les initiales s'affichent. */
-  avatar: "/avatar.jpg",
+  /**
+   * Photo du badge : public/portrait-a-propos.jpg. Sans fichier, les initiales s'affichent.
+   * Pour changer de photo, donne au nouveau fichier un autre nom et mets-le ici
+   * (le navigateur garde l'ancienne image en cache sous le même nom).
+   */
+  avatar: "/portrait-a-propos.jpg",
   intro:
     "Je m'appelle Hanae Saber, je vis à Rabat. Formée au design graphique, à la modélisation et à l'animation 3D, je poursuis un Master en développement logiciel, mobile et IoT à l'ISMAGI. Je réunis sensibilité artistique et compétences techniques pour concevoir des projets visuels, interactifs et connectés.",
   /** Les trois facettes affichées sous la présentation */
