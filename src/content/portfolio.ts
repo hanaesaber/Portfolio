@@ -51,7 +51,7 @@ export const profile = {
   /** Illustration de la couverture : public/hero.jpg */
   heroImage: "/hero.jpg",
   heroImageAlt:
-    "Illustration : une silhouette noire géante aux yeux blancs se penche sur un petit personnage blanc, sur fond bleu.",
+    "Autoportrait illustré : Hanae Saber aux longs cheveux bouclés, une fleur jaune dans les cheveux et un pull rouge, au-dessus du mot « Artiste ».",
   greeting: "Bonjour !",
   /** Photo : public/avatar.jpg. Sans fichier, les initiales s'affichent. */
   avatar: "/avatar.jpg",

@@ -118,11 +118,11 @@ export default function Hero({ heroSrc }: { heroSrc?: string }) {
             </ul>
           </div>
 
-          <figure className="js-photo relative mx-auto w-full max-w-md rotate-[2deg] rounded-sm bg-white p-2.5 shadow-[0_16px_30px_-12px_rgb(10_30_90/0.55)]">
+          <figure className="js-photo relative mx-auto w-full max-w-[22rem] rotate-[2deg] rounded-sm bg-white p-2.5 shadow-[0_16px_30px_-12px_rgb(10_30_90/0.55)]">
             <BinderClip className="absolute -top-9 left-1/2 z-10 w-16 -translate-x-1/2" />
-            <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px]">
+            <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[2px]">
               {heroSrc ? (
-                <Image src={heroSrc} alt={profile.heroImageAlt} fill priority sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
+                <Image src={heroSrc} alt={profile.heroImageAlt} fill priority sizes="(min-width: 768px) 22rem, 92vw" className="object-cover" />
               ) : (
                 <div className="grid h-full w-full place-items-center bg-blue p-6 text-center text-paper">
                   <p className="max-w-[26ch] text-[0.95rem] font-bold">
