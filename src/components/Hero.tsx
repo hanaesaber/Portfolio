@@ -122,7 +122,7 @@ export default function Hero({ heroSrc }: { heroSrc?: string }) {
             <BinderClip className="absolute -top-9 left-1/2 z-10 w-16 -translate-x-1/2" />
             <div className="relative aspect-[3/4] w-full overflow-hidden rounded-[2px]">
               {heroSrc ? (
-                <Image src={heroSrc} alt={profile.heroImageAlt} fill priority sizes="(min-width: 768px) 22rem, 92vw" className="object-cover" />
+                <Image src={heroSrc} alt={profile.heroImageAlt} fill priority quality={90} sizes="(min-width: 768px) 22rem, 92vw" className="object-cover" />
               ) : (
                 <div className="grid h-full w-full place-items-center bg-accent p-6 text-center text-paper">
                   <p className="max-w-[26ch] text-[0.95rem] font-bold">

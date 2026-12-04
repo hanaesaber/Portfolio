@@ -48,8 +48,8 @@ export const profile = {
   lastName: "Saber",
   year: 2026,
   roles: ["artiste", "ingénieure IoT", "designer multimédia", "3D et animation"],
-  /** Illustration de la couverture : public/couverture-cheveux-rouges-2.jpg (nouveau nom à chaque changement, à cause du cache) */
-  heroImage: "/couverture-cheveux-rouges-2.jpg",
+  /** Illustration de la couverture : public/couverture-cheveux-rouges-3.jpg (nouveau nom à chaque changement, à cause du cache) */
+  heroImage: "/couverture-cheveux-rouges-3.jpg",
   heroImageAlt:
     "Illustration en noir et blanc : une fillette aux grands yeux lève la tête, ses longs cheveux rouges s'envolent vers une foule de petits personnages griffonnés.",
   greeting: "Bonjour !",
