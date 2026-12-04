@@ -225,7 +225,16 @@ export const galleries: Gallery[] = [
       { src: "/galerie/produit-taqa.jpg", label: "Canette TAQA, mise en scène 3D" },
       { src: "/galerie/produit-nova-pure.jpg", label: "Produits Nova Pure", aspect: "square" },
       { src: "/galerie/produit-lunar.jpg", label: "Lunettes LUNAR", aspect: "square" },
-      { src: "/galerie/produit-golden-mane.jpg", label: "Vêtements Golden Mane", aspect: "square" },
+      {
+        src: "/galerie/produit-golden-mane.jpg",
+        label: "Golden Mane, collection Seven Seas : sweat, t-shirt, bonnet, tote bag et fiches techniques",
+        aspect: "square",
+      },
+      {
+        src: "/galerie/produit-golden-mane-2.jpg",
+        label: "Golden Mane, collection d'été : sweat, t-shirt, bob, tote bag, bandana et accessoires",
+        aspect: "square",
+      },
     ],
   },
   {
@@ -241,11 +250,14 @@ export const galleries: Gallery[] = [
   {
     id: "identites",
     title: "identités de marque",
-    description: "Corner Plaza, Nova Pure et Golden Mane.",
+    description: "Golden Mane, marque streetwear, Corner Plaza et Nova Pure.",
     slots: [
-      { src: "/galerie/identite-corner-plaza.jpg", label: "Corner Plaza, affiche du restaurant", aspect: "portrait" },
-      { src: "/galerie/identite-nova-pure.jpg", label: "Nova Pure, publication pour les réseaux sociaux", aspect: "portrait" },
-      { src: "/galerie/identite-golden-mane.jpg", label: "Golden Mane", aspect: "portrait" },
+      {
+        src: "/galerie/identite-golden-mane.jpg",
+        label: "Golden Mane : sweat, t-shirt, bob, tote bag boussole, pins et carnets de croquis",
+      },
+      { src: "/galerie/identite-corner-plaza.jpg", label: "Corner Plaza, affiche du restaurant", aspect: "square", fit: "contain" },
+      { src: "/galerie/identite-nova-pure.jpg", label: "Nova Pure, publication pour les réseaux sociaux", aspect: "square" },
     ],
   },
   {
