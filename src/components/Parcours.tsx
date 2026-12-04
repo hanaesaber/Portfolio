@@ -11,11 +11,11 @@ export default function Parcours() {
           <div className="grid gap-12 md:grid-cols-2 md:gap-x-14">
             <div>
               <SubHead>Formation</SubHead>
-              <ol className="mt-5 space-y-5 border-l-2 border-dashed border-blue/40 pl-5">
+              <ol className="mt-5 space-y-5 border-l-2 border-dashed border-teal/40 pl-5">
                 {profile.education.map((e, i) => (
                   <li key={i} className="relative">
-                    <span aria-hidden="true" className="absolute -left-[1.6rem] top-1.5 size-2.5 bg-pink" />
-                    <p className="text-[0.85rem] font-bold text-blue">{e.years}</p>
+                    <span aria-hidden="true" className="absolute -left-[1.6rem] top-1.5 size-2.5 bg-orange" />
+                    <p className="text-[0.85rem] font-bold text-teal">{e.years}</p>
                     <p className="font-extrabold leading-snug">{e.degree}</p>
                     <p className="text-muted">{e.school}</p>
                   </li>
@@ -25,11 +25,11 @@ export default function Parcours() {
 
             <div>
               <SubHead>Stages et expérience</SubHead>
-              <ol className="mt-5 space-y-5 border-l-2 border-dashed border-blue/40 pl-5">
+              <ol className="mt-5 space-y-5 border-l-2 border-dashed border-teal/40 pl-5">
                 {profile.experience.map((x, i) => (
                   <li key={i} className="relative">
-                    <span aria-hidden="true" className="absolute -left-[1.6rem] top-1.5 size-2.5 bg-sun-deep" />
-                    {x.years ? <p className="text-[0.85rem] font-bold text-blue">{x.years}</p> : null}
+                    <span aria-hidden="true" className="absolute -left-[1.6rem] top-1.5 size-2.5 bg-turq-deep" />
+                    {x.years ? <p className="text-[0.85rem] font-bold text-teal">{x.years}</p> : null}
                     <p className="font-extrabold leading-snug">{x.role}</p>
                     <p className="text-muted">{x.org}</p>
                   </li>
@@ -39,7 +39,7 @@ export default function Parcours() {
 
             <div>
               <SubHead>Compétences</SubHead>
-              <ul className="mt-5 flex flex-wrap gap-2 text-blue">
+              <ul className="mt-5 flex flex-wrap gap-2 text-teal">
                 {profile.skills.map((s) => (
                   <li key={s} className="pill">
                     {s}
@@ -68,7 +68,7 @@ export default function Parcours() {
                       <li key={s.abbr}>
                         <span
                           title={s.name}
-                          className="pixel-title grid size-12 place-items-center rounded-lg bg-blue text-lg text-paper"
+                          className="pixel-title grid size-12 place-items-center rounded-lg bg-teal text-lg text-paper"
                         >
                           <span aria-hidden="true">{s.abbr}</span>
                           <span className="sr-only">{s.name}</span>

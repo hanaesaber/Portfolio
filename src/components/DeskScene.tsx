@@ -1,7 +1,7 @@
 "use client";
 
-// Hero 3D layer: soft, toy-like desk objects (a yellow folder, a pointer cursor, a pencil,
-// a pink binder clip, sparkles) scattered around the cover sheet. Each one has motion that
+// Hero 3D layer: soft, toy-like desk objects (a turquoise folder, a pointer cursor, a pencil,
+// an orange binder clip, sparkles) scattered around the cover sheet. Each one has motion that
 // fits what it is: the cursor "clicks", the pencil rocks, the folder bobs, sparkles twinkle.
 // All tilt toward the pointer, and a click flips one around.
 
@@ -10,14 +10,15 @@ import { Outlines, RoundedBox } from "@react-three/drei";
 import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 
-const INK = "#1d2433";
-const SUN = "#ffc62e";
-const SUN_DEEP = "#e8a400";
-const PINK = "#ee4d9b";
-const SKY = "#9dbcff";
+// Palette: Black Pearl, Turquoise Sea, Flush Orange.
+const INK = "#04141e";
+const TURQ = "#64dbe8";
+const TURQ_DEEP = "#2fb3c2";
+const ORANGE = "#ff6d04";
+const SKY = "#c9f3f7";
 const PAPER = "#fbfaf6";
 
-type Kind = "folder" | "cursor" | "pencil" | "clip" | "sparklePink" | "sparkleSun";
+type Kind = "folder" | "cursor" | "pencil" | "clip" | "sparkleOrange" | "sparkleTurq";
 
 // u/v place an object relative to the cover sheet: (0,0) is its center, ±0.5 its edges, v up.
 // size is a fraction of the sheet's width; rot is the resting z-rotation in radians.
@@ -29,8 +30,8 @@ const NATIVE_WIDTH: Record<Kind, number> = {
   cursor: 0.8,
   pencil: 2.4,
   clip: 1.0,
-  sparklePink: 2,
-  sparkleSun: 2,
+  sparkleOrange: 2,
+  sparkleTurq: 2,
 };
 
 const WIDE: Placement[] = [
@@ -38,14 +39,14 @@ const WIDE: Placement[] = [
   { kind: "clip", u: 0.44, v: 0.53, size: 0.07, rot: -0.12, delay: 1.0 },
   { kind: "pencil", u: -0.5, v: -0.44, size: 0.2, rot: 0.75, delay: 1.1 },
   { kind: "cursor", u: 0.04, v: -0.26, size: 0.045, rot: 0.1, delay: 1.3 },
-  { kind: "sparklePink", u: 0.53, v: -0.12, size: 0.045, rot: 0.2, delay: 1.2 },
-  { kind: "sparkleSun", u: -0.54, v: 0.04, size: 0.035, rot: -0.1, delay: 1.25 },
+  { kind: "sparkleOrange", u: 0.53, v: -0.12, size: 0.045, rot: 0.2, delay: 1.2 },
+  { kind: "sparkleTurq", u: -0.54, v: 0.04, size: 0.035, rot: -0.1, delay: 1.25 },
 ];
 
 const TALL: Placement[] = [
   { kind: "folder", u: 0.36, v: 0.5, size: 0.3, rot: -0.15, delay: 0.9 },
   { kind: "pencil", u: -0.3, v: -0.52, size: 0.42, rot: 0.5, delay: 1.1 },
-  { kind: "sparklePink", u: -0.44, v: 0.49, size: 0.1, rot: 0.2, delay: 1.2 },
+  { kind: "sparkleOrange", u: -0.44, v: 0.49, size: 0.1, rot: 0.2, delay: 1.2 },
   { kind: "cursor", u: 0.38, v: -0.47, size: 0.1, rot: 0.1, delay: 1.3 },
 ];
 
@@ -55,10 +56,10 @@ function Folder() {
   return (
     <group>
       <RoundedBox args={[1.6, 1.15, 0.06]} radius={0.03} position={[0, 0, -0.06]}>
-        <meshStandardMaterial color={SUN_DEEP} roughness={0.55} />
+        <meshStandardMaterial color={TURQ_DEEP} roughness={0.55} />
       </RoundedBox>
       <RoundedBox args={[0.6, 0.22, 0.06]} radius={0.03} position={[-0.45, 0.62, -0.06]}>
-        <meshStandardMaterial color={SUN_DEEP} roughness={0.55} />
+        <meshStandardMaterial color={TURQ_DEEP} roughness={0.55} />
       </RoundedBox>
       <RoundedBox args={[1.4, 1.0, 0.02]} radius={0.01} position={[0.04, 0.14, 0]} rotation={[0, 0, 0.05]}>
         <meshStandardMaterial color={PAPER} roughness={0.8} />
@@ -69,7 +70,7 @@ function Folder() {
       {/* Front flap, hinged at the bottom and tipped slightly open */}
       <group position={[0, -0.575, 0.06]} rotation={[-0.32, 0, 0]}>
         <RoundedBox args={[1.64, 1.02, 0.06]} radius={0.03} position={[0, 0.51, 0]}>
-          <meshStandardMaterial color={SUN} roughness={0.5} />
+          <meshStandardMaterial color={TURQ} roughness={0.5} />
         </RoundedBox>
       </group>
     </group>
@@ -106,7 +107,7 @@ function CursorModel() {
   useEffect(() => () => geo.dispose(), [geo]);
   return (
     <mesh geometry={geo}>
-      <meshStandardMaterial color={SUN} roughness={0.4} />
+      <meshStandardMaterial color={TURQ} roughness={0.4} />
       {/* drei's thickness is in pixels when screenspace is false (the default) */}
       <Outlines thickness={3} color={INK} />
     </mesh>
@@ -119,7 +120,7 @@ function Pencil() {
     <group>
       <mesh>
         <cylinderGeometry args={[0.13, 0.13, 1.6, 6]} />
-        <meshStandardMaterial color={SUN} roughness={0.45} flatShading />
+        <meshStandardMaterial color={TURQ} roughness={0.45} flatShading />
       </mesh>
       <mesh position={[0, 0.95, 0]}>
         <coneGeometry args={[0.13, 0.3, 6]} />
@@ -135,7 +136,7 @@ function Pencil() {
       </mesh>
       <mesh position={[0, -1.06, 0]}>
         <cylinderGeometry args={[0.13, 0.13, 0.2, 20]} />
-        <meshStandardMaterial color={PINK} roughness={0.6} />
+        <meshStandardMaterial color={ORANGE} roughness={0.6} />
       </mesh>
     </group>
   );
@@ -177,7 +178,7 @@ function Clip() {
   return (
     <group position={[0, -0.2, 0]}>
       <mesh geometry={body}>
-        <meshStandardMaterial color={PINK} roughness={0.4} />
+        <meshStandardMaterial color={ORANGE} roughness={0.4} />
       </mesh>
       <mesh geometry={wire} position={[0, 0, 0.06]}>
         <meshStandardMaterial color="#c3cad8" metalness={0.7} roughness={0.3} />
@@ -231,10 +232,10 @@ function Model({ kind }: { kind: Kind }) {
       return <Pencil />;
     case "clip":
       return <Clip />;
-    case "sparklePink":
-      return <SparkleModel color={PINK} />;
-    case "sparkleSun":
-      return <SparkleModel color={SUN} />;
+    case "sparkleOrange":
+      return <SparkleModel color={ORANGE} />;
+    case "sparkleTurq":
+      return <SparkleModel color={TURQ} />;
   }
 }
 
@@ -300,8 +301,8 @@ function Floating({ place, index, unit, baseX, baseY, reduced }: FloatingProps) 
       case "pencil":
         rz = Math.sin(t * 0.9 + phase) * 0.07 * live;
         break;
-      case "sparklePink":
-      case "sparkleSun":
+      case "sparkleOrange":
+      case "sparkleTurq":
         scale = 1 + Math.sin(t * 2.2 + phase) * 0.14 * live;
         rz = t * 0.3 * live;
         break;
@@ -444,7 +445,7 @@ export default function DeskScene({ anchor }: { anchor: React.RefObject<HTMLElem
         camera={{ position: [0, 0, 10], fov: 30 }}
         gl={{ antialias: true, alpha: true }}
       >
-        <hemisphereLight args={["#ffffff", "#7f9be0", 1.4]} />
+        <hemisphereLight args={["#ffffff", "#2a6f78", 1.4]} />
         <directionalLight position={[3, 5, 6]} intensity={2.2} />
         <directionalLight position={[-4, -2, 3]} intensity={0.5} />
         <DeskObjects reduced={reduced} anchor={anchor} />

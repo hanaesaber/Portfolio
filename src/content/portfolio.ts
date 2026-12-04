@@ -48,10 +48,10 @@ export const profile = {
   lastName: "Saber",
   year: 2026,
   roles: ["artiste", "ingénieure IoT", "designer multimédia", "3D et animation"],
-  /** Illustration de la couverture : public/hero.jpg */
-  heroImage: "/hero.jpg",
+  /** Illustration de la couverture : public/couverture.jpg (nouveau nom à chaque changement, à cause du cache) */
+  heroImage: "/couverture.jpg",
   heroImageAlt:
-    "Autoportrait illustré : Hanae Saber aux longs cheveux bouclés, une fleur jaune dans les cheveux et un pull rouge, au-dessus du mot « Artiste ».",
+    "Illustration : un visage rose encadré par des mains, un œil grand ouvert entre les doigts, sur un fond vert d'eau traversé de méduses.",
   greeting: "Bonjour !",
   /**
    * Photo du badge : public/portrait-a-propos.jpg. Sans fichier, les initiales s'affichent.

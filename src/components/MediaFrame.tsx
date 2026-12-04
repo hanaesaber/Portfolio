@@ -12,9 +12,9 @@ const ASPECT = {
 
 // Placeholder panels rotate through the stationery palette.
 const PLACEHOLDER_THEMES = [
-  { bg: "bg-blue", text: "text-paper", sparkle: "var(--color-sun)" },
-  { bg: "bg-sun", text: "text-ink", sparkle: "var(--color-pink)" },
-  { bg: "bg-pink", text: "text-paper", sparkle: "var(--color-sun)" },
+  { bg: "bg-teal", text: "text-paper", sparkle: "var(--color-turq)" },
+  { bg: "bg-turq", text: "text-ink", sparkle: "var(--color-orange)" },
+  { bg: "bg-orange", text: "text-ink", sparkle: "var(--color-turq)" },
 ];
 
 /** Column classes so a row of `count` pieces fills its width without orphans. */

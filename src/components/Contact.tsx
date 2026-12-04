@@ -9,9 +9,9 @@ export default function Contact() {
 
         <div className="paper paper-torn relative mt-12 rotate-[0.5deg] px-6 pb-16 pt-12 md:px-12">
           <BinderClip className="absolute -top-1 right-10 w-14" />
-          <p className="pixel-title flex items-center gap-3 text-[clamp(2rem,5vw,3.6rem)] text-blue">
+          <p className="pixel-title flex items-center gap-3 text-[clamp(2rem,5vw,3.6rem)] text-ink [text-shadow:3px_3px_0_var(--color-turq)]">
             Un projet en tête ?
-            <Sparkle className="size-6 shrink-0" color="var(--color-pink)" />
+            <Sparkle className="size-6 shrink-0" color="var(--color-orange)" />
           </p>
           <p className="mt-4 max-w-[50ch] text-muted">
             Écris-moi pour parler d&apos;une commande, d&apos;une collaboration ou d&apos;un poste.
@@ -19,7 +19,7 @@ export default function Contact() {
           <div className="relative mt-8 inline-block">
             <a
               href={`mailto:${profile.email}`}
-              className="pixel-title inline-block break-all rounded-lg bg-sun px-5 py-3 text-[clamp(1.1rem,3vw,1.8rem)] text-ink shadow-[4px_4px_0_var(--color-ink)] transition-transform hover:-translate-y-0.5 hover:shadow-[6px_6px_0_var(--color-ink)]"
+              className="pixel-title inline-block break-all rounded-lg bg-turq px-5 py-3 text-[clamp(1.1rem,3vw,1.8rem)] text-ink shadow-[4px_4px_0_var(--color-ink)] transition-transform hover:-translate-y-0.5 hover:shadow-[6px_6px_0_var(--color-ink)]"
             >
               {profile.email}
             </a>
@@ -27,10 +27,10 @@ export default function Contact() {
           </div>
 
           {profile.socials.length > 0 ? (
-            <ul className="mt-8 flex flex-wrap gap-2 text-blue">
+            <ul className="mt-8 flex flex-wrap gap-2 text-teal">
               {profile.socials.map((s) => (
                 <li key={s.label}>
-                  <a className="pill hover:bg-blue hover:text-paper" href={s.href} target="_blank" rel="noreferrer">
+                  <a className="pill hover:bg-teal hover:text-paper" href={s.href} target="_blank" rel="noreferrer">
                     {s.label} {s.handle}
                   </a>
                 </li>
@@ -48,7 +48,7 @@ export default function Contact() {
             <span className="pill">{profile.city}</span>
             <span className="pill">© {profile.year}</span>
           </div>
-          <a href="#top" className="pill transition-colors hover:bg-paper hover:text-blue">
+          <a href="#top" className="pill transition-colors hover:bg-paper hover:text-teal">
             Retour en haut
           </a>
         </div>

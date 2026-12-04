@@ -23,15 +23,15 @@ export default function About() {
           <div className="relative mx-auto w-60 md:mx-0">
             <span
               aria-hidden="true"
-              className="absolute -top-20 left-1/2 h-24 w-8 -translate-x-1/2 rounded-b-md bg-sun shadow-[inset_-4px_0_0_var(--color-sun-deep)]"
+              className="absolute -top-20 left-1/2 h-24 w-8 -translate-x-1/2 rounded-b-md bg-turq shadow-[inset_-4px_0_0_var(--color-turq-deep)]"
             />
-            <div className="relative -rotate-3 rounded-2xl bg-sun p-3 shadow-[0_16px_30px_-12px_rgb(10_30_90/0.5)]">
-              <span aria-hidden="true" className="mx-auto mb-3 block h-2 w-14 rounded-full bg-sun-deep" />
+            <div className="relative -rotate-3 rounded-2xl bg-turq p-3 shadow-[0_16px_30px_-12px_rgb(0_0_0/0.45)]">
+              <span aria-hidden="true" className="mx-auto mb-3 block h-2 w-14 rounded-full bg-turq-deep" />
               <div className="relative grid aspect-[4/5] place-items-center overflow-hidden rounded-xl bg-paper">
                 {avatar ? (
                   <Image src={avatar} alt={`Portrait de ${fullName}`} fill sizes="15rem" className="object-cover" />
                 ) : (
-                  <span className="pixel-title text-6xl text-blue" aria-hidden="true">
+                  <span className="pixel-title text-6xl text-teal" aria-hidden="true">
                     {initials}
                   </span>
                 )}
@@ -40,7 +40,7 @@ export default function About() {
             <dl className="paper paper-torn relative -mt-3 ml-5 rotate-2 space-y-1.5 px-4 pb-6 pt-4 text-[0.85rem]">
               {card.map((row) => (
                 <div key={row.k} className="grid grid-cols-[3.6rem_1fr] gap-2">
-                  <dt className="font-extrabold text-blue">{row.k}</dt>
+                  <dt className="font-extrabold text-teal">{row.k}</dt>
                   <dd className="min-w-0 [overflow-wrap:anywhere]">{row.v}</dd>
                 </div>
               ))}
@@ -50,17 +50,17 @@ export default function About() {
           <div>
             <h2
               id="about-title"
-              className="pixel-title flex items-center gap-3 text-[clamp(2.4rem,6vw,4rem)] uppercase text-blue [text-shadow:3px_3px_0_rgb(42_95_224/0.2)]"
+              className="pixel-title flex items-center gap-3 text-[clamp(2.4rem,6vw,4rem)] uppercase text-ink [text-shadow:3px_3px_0_var(--color-turq)]"
             >
               À propos
-              <Sparkle className="size-7" color="var(--color-pink)" />
+              <Sparkle className="size-7" color="var(--color-orange)" />
             </h2>
             <p className="mt-5 max-w-[62ch] text-pretty">{profile.intro}</p>
 
             <div className="mt-10 grid gap-10 sm:grid-cols-2">
               <div>
                 <SubHead>Qui je suis</SubHead>
-                <ul className="mt-4 flex flex-wrap gap-2 text-blue">
+                <ul className="mt-4 flex flex-wrap gap-2 text-teal">
                   {profile.facets.map((f) => (
                     <li key={f} className="pill">
                       {f}
