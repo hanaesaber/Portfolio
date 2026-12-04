@@ -2,6 +2,8 @@ import { projects, type Project } from "@/content/portfolio";
 import MediaFrame, { gridCols } from "./MediaFrame";
 import { BinderClip, SectionTitle, SubHead } from "./Ornaments";
 
+const ASPECT_ORDER = ["square", "landscape", "portrait"] as const;
+
 // Each sheet lies a little differently on the mat.
 const SHEET_TILTS = ["-rotate-[0.5deg]", "rotate-[0.6deg]", "-rotate-[0.3deg]"];
 
@@ -38,15 +40,18 @@ function ProjectSheet({ project, index }: { project: Project; index: number }) {
         </div>
       ) : null}
 
-      {/* Wide pieces pair up; phone screens get a row of their own. */}
-      {[rest.filter((s) => s.aspect !== "portrait"), rest.filter((s) => s.aspect === "portrait")].map((group, g) =>
+      {/* One row group per format, so pieces of a row share a height. Landscape pieces pair up. */}
+      {ASPECT_ORDER.map((aspect) => rest.filter((s) => (s.aspect ?? "landscape") === aspect)).map((group, g) =>
         group.length > 0 ? (
-          <div key={g} className={`mt-5 grid items-start gap-5 ${gridCols(group.length)}`}>
+          <div
+            key={ASPECT_ORDER[g]}
+            className={`mt-5 grid items-start gap-5 ${ASPECT_ORDER[g] === "landscape" ? "sm:grid-cols-2" : gridCols(group.length)}`}
+          >
             {group.map((slot, i) => (
               <MediaFrame
                 key={slot.src}
                 slot={slot}
-                sizes={g === 0 ? "(min-width: 640px) 45vw, 92vw" : "(min-width: 1024px) 22vw, (min-width: 640px) 45vw, 92vw"}
+                sizes="(min-width: 1024px) 30vw, (min-width: 640px) 45vw, 92vw"
                 index={index + i + 1}
               />
             ))}
