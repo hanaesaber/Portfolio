@@ -54,11 +54,11 @@ export const profile = {
     "Illustration en noir et blanc : une fillette aux grands yeux lève la tête, ses longs cheveux rouges s'envolent vers une foule de petits personnages griffonnés.",
   greeting: "Bonjour !",
   /**
-   * Photo du badge : public/portrait-a-propos.jpg. Sans fichier, les initiales s'affichent.
+   * Photo du badge : public/portrait-a-propos-2.jpg. Sans fichier, les initiales s'affichent.
    * Pour changer de photo, donne au nouveau fichier un autre nom et mets-le ici
    * (le navigateur garde l'ancienne image en cache sous le même nom).
    */
-  avatar: "/portrait-a-propos.jpg",
+  avatar: "/portrait-a-propos-2.jpg",
   intro:
     "Je m'appelle Hanae Saber, je vis à Rabat. Formée au design graphique, à la modélisation et à l'animation 3D, je poursuis un Master en développement logiciel, mobile et IoT à l'ISMAGI. Je réunis sensibilité artistique et compétences techniques pour concevoir des projets visuels, interactifs et connectés.",
   /** Les trois facettes affichées sous la présentation */
